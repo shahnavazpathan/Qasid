@@ -109,13 +109,13 @@ async function handlePush(data) {
         await idbSet(`result:${data.ipo.source}:${data.ipo.clientId}`, { ...s, at: Date.now(), ipo: data.ipo });
         if (s.allotted > 0) {
           title = `🎉 ${data.ipo.name}: ${s.allotted} of ${s.total} allotted`;
-          body = `${s.shares} shares allotted across your PANs. Tap to see details.`;
+          body = `${s.shares} shares. Tap for details.`;
         } else if (s.applied > 0) {
           title = `${data.ipo.name}: allotment out`;
-          body = `None of your ${s.applied} application${s.applied > 1 ? "s" : ""} got shares this time.`;
+          body = "No shares this time.";
         } else {
           title = `${data.ipo.name}: allotment out`;
-          body = "None of your saved PANs applied in this IPO.";
+          body = "Your saved PANs didn't apply.";
         }
       } catch {
         // Fall back to the plain "allotment out" message

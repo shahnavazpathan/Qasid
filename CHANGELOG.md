@@ -2,6 +2,13 @@
 
 All notable changes to Qasid are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-09
+
+### Changed
+- Notifications are short: a title that says what matters and one short line under it, with at most two IPO
+  names. The morning brief leads with the most urgent event (IPOs closing today, then listings at 10 AM,
+  allotments, openings); the 3:30 PM brief shows the top IPO closing today with its subscription and GMP.
+
 ## [1.3.0] - 2026-12-09
 
 ### Added
