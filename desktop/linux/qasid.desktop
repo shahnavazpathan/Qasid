@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Qasid
+GenericName=IPO tracker
+Comment=Live IPO GMP, subscription, planner and allotment results
+Exec=qasid
+Icon=qasid
+Terminal=false
+Categories=Office;Finance;
+Keywords=IPO;GMP;allotment;stocks;
+StartupWMClass=Qasid

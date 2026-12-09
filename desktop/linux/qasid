@@ -1,0 +1,15 @@
+#!/bin/sh
+# Qasid for Linux: opens https://qasid.thevellora.co.in in its own app window (no tabs, no address bar)
+# using Chrome, Chromium, Edge or Brave, so Google sign-in and alerts work as on the website.
+# Without one of those it opens the site in the default browser.
+URL="https://qasid.thevellora.co.in/#/home"
+for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge microsoft-edge-stable brave-browser; do
+  if command -v "$b" >/dev/null 2>&1; then
+    exec "$b" --app="$URL" --class=Qasid "$@"
+  fi
+done
+for f in /var/lib/flatpak/exports/bin/com.google.Chrome "$HOME/.local/share/flatpak/exports/bin/com.google.Chrome" \
+         /var/lib/flatpak/exports/bin/org.chromium.Chromium "$HOME/.local/share/flatpak/exports/bin/org.chromium.Chromium"; do
+  [ -x "$f" ] && exec "$f" --app="$URL" --class=Qasid "$@"
+done
+exec xdg-open "$URL"

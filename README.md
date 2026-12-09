@@ -11,6 +11,8 @@
 &nbsp;
 <a href="https://github.com/shahnavazpathan/Qasid/releases/latest"><img alt="Download the Android app" src="https://img.shields.io/badge/Android-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" /></a>
 &nbsp;
+<a href="https://github.com/shahnavazpathan/Qasid/releases/latest"><img alt="Download for Windows, macOS and Linux" src="https://img.shields.io/badge/Desktop-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-0F1638?style=for-the-badge" /></a>
+&nbsp;
 <img alt="Installable PWA" src="https://img.shields.io/badge/Installable-PWA-111111?style=for-the-badge" />
 
 <img alt="Node.js" src="https://img.shields.io/badge/Node.js-Express%205-339933?logo=nodedotjs&logoColor=white" />
@@ -22,7 +24,7 @@
 <a href="https://github.com/shahnavazpathan/Qasid/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/shahnavazpathan/Qasid?color=DC2626" /></a>
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue" /></a>
 
-[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Android app](#android-app) · [Running locally](#running-locally) · [Deployment](#deployment) · [License](#license)
+[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Download](#download) · [Android app](#android-app) · [Running locally](#running-locally) · [Deployment](#deployment) · [License](#license)
 
 </div>
 
@@ -173,6 +175,22 @@ lib/push.js, history.js   Web push; daily GMP and subscription snapshots
 client/src/modules/       home, market, planner, allotment, pans, alerts
 client/public/            Logo, icons, manifest, service worker, policy pages
 ```
+
+## Download
+
+All apps are on the [latest release](https://github.com/shahnavazpathan/Qasid/releases/latest). They are small, open the live site, and update themselves with it.
+
+| Platform | File | How to install |
+|---|---|---|
+| Android | `Qasid-<version>.apk` | Open it on your phone and allow installing from your browser or file manager |
+| Windows 10 / 11 | `Qasid-<version>-windows.exe` | Double-click to open; no installer. If SmartScreen warns, choose *More info → Run anyway* |
+| Ubuntu / Debian / Mint | `qasid_<version>_all.deb` | `sudo apt install ./qasid_<version>_all.deb`, then open Qasid from the app menu |
+| Any Linux | `Qasid-<version>-linux.tar.gz` | Extract it and run `sh install.sh` (no root needed) |
+| macOS | `Qasid-<version>-macos.zip` | Unzip, drag **Qasid** to Applications, then right-click → *Open* the first time |
+
+The desktop apps open Qasid in its own window, without tabs or an address bar, using the Chrome, Edge, Brave or Chromium on the computer (otherwise the default browser). Google sign-in only works in a real browser, not in an embedded one, so this keeps sign-in, saved PANs and alerts working. You can also install Qasid straight from the browser: open the site and choose *Install app*.
+
+Build the desktop apps with `python desktop/build.py` (Python 3 with Pillow; the Windows `.exe` needs a Windows PC, as it is compiled with the C# compiler that comes with Windows).
 
 ## Android app
 

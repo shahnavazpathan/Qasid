@@ -1,0 +1,11 @@
+#!/bin/sh
+# Qasid for macOS: opens https://qasid.thevellora.co.in in its own app window (no tabs, no address bar)
+# using Chrome, Edge, Brave or Chromium, so Google sign-in and alerts work as on the website.
+# Without one of those it opens the site in the default browser (Safari).
+URL="https://qasid.thevellora.co.in/#/home"
+for app in "Google Chrome" "Microsoft Edge" "Brave Browser" "Chromium"; do
+  if [ -d "/Applications/$app.app" ] || [ -d "$HOME/Applications/$app.app" ]; then
+    exec open -na "$app" --args --app="$URL"
+  fi
+done
+exec open "$URL"

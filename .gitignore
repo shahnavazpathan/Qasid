@@ -42,3 +42,4 @@ android/dist/
 *.jks
 *.keystore
 keystore-password.txt
+desktop/dist/
