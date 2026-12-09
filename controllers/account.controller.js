@@ -52,6 +52,9 @@ async function getPans(req, res) {
       clearSession(req, res);
       return res.json({ success: true, guest: true, pans: [] });
     }
+    // The app asks this on every start: re-issue the signed-in cookie, so an active user is never signed out
+    // after 90 days, and cookies handed out before the SameSite=Lax fix (Strict ones) are swapped for Lax ones
+    auth.issueUserSession(req, res, userId);
     const needed = consentNeeded(user);
     // Saved PANs are only handed out once the current Terms and Privacy Policy are agreed to
     res.json({ success: true, user: profileOf(user), pans: needed ? [] : user?.pans || [], consentNeeded: needed, legalVersion: LEGAL_VERSION });

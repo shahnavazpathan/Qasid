@@ -46,6 +46,8 @@ async function run() {
   res = await get("/", { "x-forwarded-for": "203.0.113.7" });
   const cookie = (res.headers.get("set-cookie") || "").split(";")[0];
   check(res.status === 200 && cookie.startsWith("qs="), "page load hands out a session cookie");
+  // Strict cookies are held back when the installed app is opened from the home screen, which signed users out
+  check(/;\s*SameSite=Lax/i.test(res.headers.get("set-cookie") || ""), "session cookie is SameSite=Lax (survives app reopen)");
 
   console.log("\nWebsite API gate");
   res = await get("/api/market/", browser());
