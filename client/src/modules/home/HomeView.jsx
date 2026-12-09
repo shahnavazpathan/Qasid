@@ -8,6 +8,9 @@ import { IpoCard, LiveBadge } from "../market/index.js";
 import { ipoKey, useAllotment } from "../allotment/allotment.controller.jsx";
 import { QuickCheck } from "../allotment/QuickCheck.jsx";
 import { AlertsSetup } from "../alerts/AlertsSetup.jsx";
+import { InsightsCard } from "./InsightsCard.jsx";
+import { useTracker } from "../tracker/index.js";
+import { useT } from "../../shared/i18n/i18n.jsx";
 
 // On phones the five tiles sit 3 + 2 (wide) on a 6-column grid, so none is hidden off-screen
 function StatTile({ label, value, icon, tone, onClick, wide }) {
@@ -70,7 +73,30 @@ function QuickAllotment() {
   );
 }
 
+// Profit so far from the tracker, or an invitation to start one
+function TrackerTeaser() {
+  const t = useT();
+  const { rows } = useTracker();
+  const allotted = rows.filter(r => r.entry.status === "allotted");
+  const profit = rows.filter(r => r.out.kind === "realised").reduce((s, r) => s + r.out.profit, 0);
+  return (
+    <a href="#/tracker" className="mt-4 card p-5 flex items-center gap-4 hover:ring-2 hover:ring-brand/40 transition-shadow">
+      <span className="size-12 shrink-0 grid place-items-center rounded-2xl bg-gain text-on-brand"><Icon name="chart" className="size-6" /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-extrabold text-[16px]">
+          {rows.length ? <>{t("Your IPO profit")}: <span className={profit >= 0 ? "text-gain" : "text-loss"}>{profit >= 0 ? "+" : "−"}₹{num(Math.abs(Math.round(profit)))}</span></> : t("Track your IPO profit")}
+        </span>
+        <span className="block text-[13.5px] text-ink-3">
+          {rows.length ? t("{a} allotments from {n} applications. See it by family member.", { a: allotted.length, n: rows.length }) : t("Every allotment check adds your applications automatically, with profit at listing.")}
+        </span>
+      </span>
+      <Icon name="arrowRight" className="size-5 text-brand shrink-0" />
+    </a>
+  );
+}
+
 export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
+  const t = useT();
   const m = useMarket();
   const { findFor } = useAllotment();
   const board = m.board;
@@ -128,10 +154,11 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
 
       <div className="mt-5"><AlertsSetup compact /></div>
 
-      <SectionHead title="Check allotment" icon="check" action="All IPOs" onAction={() => onCheckAllotment(null)} />
+      <SectionHead title={t("Check allotment")} icon="check" action={t("All IPOs")} onAction={() => onCheckAllotment(null)} />
       <QuickAllotment />
+      <TrackerTeaser />
 
-      <SectionHead title="Open for bidding" icon="bolt" action="View all" onAction={() => onBrowse("open")} />
+      <SectionHead title={t("Open for bidding")} icon="bolt" action={t("View all")} onAction={() => onBrowse("open")} />
       {!board ? <SkeletonCards count={3} /> : board.open.length === 0 ? (
         <div className="card p-6 text-ink-3">No IPO is open right now — see what's <button onClick={() => onBrowse("upcoming")} className="text-brand font-bold">coming up</button>.</div>
       ) : (
@@ -145,7 +172,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
       <a href="#/planner" className="mt-6 card p-5 flex items-center gap-4 hover:ring-2 hover:ring-brand/40 transition-shadow">
         <span className="size-12 shrink-0 grid place-items-center rounded-2xl bg-brand text-on-brand"><Icon name="calendar" className="size-6" /></span>
         <span className="min-w-0 flex-1">
-          <span className="block font-extrabold text-[16px]">Which IPO should you apply to?</span>
+          <span className="block font-extrabold text-[16px]">{t("Which IPO should you apply to?")}</span>
           <span className="block text-[13.5px] text-ink-3">See overlapping IPOs on a calendar, priority scores and the best plan for your budget and PANs.</span>
         </span>
         <span className="hidden sm:inline-flex items-center gap-1 text-[13.5px] font-bold text-brand">Open planner<Icon name="arrowRight" className="size-4" /></span>
@@ -153,7 +180,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div>
-          <SectionHead title="Upcoming" icon="calendar" action="All" onAction={() => onBrowse("upcoming")} />
+          <SectionHead title={t("Upcoming")} icon="calendar" action={t("All")} onAction={() => onBrowse("upcoming")} />
           <div className="card p-2">
             {(board?.upcoming || []).slice(0, 6).map(ipo => (
               <Row key={ipo.name} ipo={ipo} onOpen={onOpenIpo} right={
@@ -168,7 +195,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
         </div>
 
         <div>
-          <SectionHead title="Top GMP" icon="fire" />
+          <SectionHead title={t("Top GMP")} icon="fire" />
           <div className="card p-2">
             {topGmp.map((ipo, i) => {
               const e = estimate(ipo);
@@ -186,7 +213,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
         </div>
 
         <div>
-          <SectionHead title="Recent listings" icon="trendUp" action="All" onAction={() => onBrowse("listed")} />
+          <SectionHead title={t("Recent listings")} icon="trendUp" action={t("All")} onAction={() => onBrowse("listed")} />
           <div className="card p-4 space-y-3">
             {recentListings.map(ipo => (
               <button key={ipo.name} onClick={() => onOpenIpo(ipo)} className="w-full text-left">
@@ -204,14 +231,16 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
         </div>
       </div>
 
+      <InsightsCard />
+
       <section className="mt-9 card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5 overflow-hidden relative">
         <div className="absolute -left-10 -top-10 size-40 rounded-full bg-brand-soft" aria-hidden="true" />
         <span className="relative size-14 grid place-items-center rounded-2xl brand-gradient text-white"><Icon name="bell" className="size-7" /></span>
         <div className="relative flex-1">
-          <p className="font-extrabold text-[18px]">Never miss an allotment</p>
-          <p className="text-ink-3 text-[14px]">Watch an IPO with ★ and Qasid alerts you when it opens, closes and lists — and checks every saved PAN the moment allotment is out.</p>
+          <p className="font-extrabold text-[18px]">{t("Never miss an allotment")}</p>
+          <p className="text-ink-3 text-[14px]">{t("Turn on alerts for a 9:30 AM and 3:30 PM IPO brief, listing results and your own price alerts. Watch an IPO with ★ to see it first, and Qasid checks every saved PAN the moment allotment is out.")}</p>
         </div>
-        <Button variant="primary" className="relative" onClick={() => onBrowse("open")}>Pick IPOs to watch</Button>
+        <Button variant="primary" className="relative" onClick={() => onBrowse("open")}>{t("Pick IPOs to watch")}</Button>
       </section>
     </div>
   );

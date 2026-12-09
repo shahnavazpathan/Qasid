@@ -72,7 +72,25 @@
 - **Google sign-in:** saved PANs, nicknames and holder names follow you to every device. Without signing in, they stay in your browser.
 - **Push notifications** on phone and desktop the moment an allotment is out, even with the app closed.
 - **Auto-check** of your saved PANs as soon as a result is published, and ★ watchlist alerts when an IPO opens, closes or lists.
-- **Installable** to the home screen, with a dark and a light theme.
+- **Daily briefs** at 9:30 AM (what opens, closes, allots and lists today) and 3:30 PM (subscription and GMP at market close), weekdays only, plus **listing-day results** and **price alerts** when an IPO's GMP or subscription crosses your level.
+- **Installable** to the home screen, with a dark and a light theme, in **English or Hindi**.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### IPO tracker
+- Every application with its allotment and **profit or loss** at listing (or your selling price), filled in automatically by allotment checks.
+- Totals by year and by **family member**, win rate, money invested and blocked.
+- **CSV export** and a **share image** of your results. Kept only on your device.
+
+</td>
+<td width="50%" valign="top">
+
+#### Listing record
+- [`/ipo-listing-gains`](https://qasid.thevellora.co.in/ipo-listing-gains): how every recent IPO listed, by year.
+- **GMP accuracy score:** how close the last GMP was to the real listing gain, and how often it got the direction right.
 
 </td>
 </tr>

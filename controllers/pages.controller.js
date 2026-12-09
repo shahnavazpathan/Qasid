@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { WEB_ROOT, ADSENSE_CLIENT } = require("../config");
 const indexnow = require("../lib/indexnow");
+const insights = require("../lib/insights");
 
 const html = (res, status, body, maxAge = 300) =>
   res.status(status).set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": `public, max-age=${maxAge}` }).send(body);
@@ -180,6 +181,21 @@ function home(req, res, next) {
 }
 
 // IndexNow key file (lib/indexnow.js)
+// Past listings with listing gains and GMP accuracy, by year: /ipo-listing-gains and /ipo-listing-gains/2026
+async function listingGains(req, res) {
+  try {
+    const rows = insights.listings(await entries());
+    const years = [...new Set(rows.map(r => r.listingDate.slice(0, 4)))].sort().reverse();
+    const year = req.params.year || years[0] || String(new Date().getFullYear());
+    if (!/^\d{4}$/.test(year) || (req.params.year && !years.includes(year))) return html(res, 404, pages.renderNotFound(), 300);
+    const list = rows.filter(r => r.listingDate.startsWith(year));
+    html(res, 200, pages.renderListingGainsPage({ rows: list, year, years, accuracy: insights.accuracy(rows), isLatest: !req.params.year }));
+  } catch (err) {
+    console.error("[PAGES] listing gains:", err.message);
+    html(res, 503, pages.renderNotFound(), 0);
+  }
+}
+
 const indexNowKey = (req, res) => res.type("text/plain").set("Cache-Control", "public, max-age=86400").send(indexnow.KEY);
 
-module.exports = { multiPan, indexNowKey, ipoIndex, ipoPage, registrarIndex, registrarPage, sitemap, robots, adsTxt, home };
+module.exports = { entries, listingGains, multiPan, indexNowKey, ipoIndex, ipoPage, registrarIndex, registrarPage, sitemap, robots, adsTxt, home };

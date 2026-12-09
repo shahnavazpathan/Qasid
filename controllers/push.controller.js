@@ -54,4 +54,40 @@ async function test(req, res) {
   res.json({ success: result.sent === 1, error: result.sent ? undefined : "Couldn't reach this device." });
 }
 
-module.exports = { publicKey, subscribe, unsubscribe, test };
+// What this device wants on top of allotment alerts: the 9:30 AM / 3:30 PM briefs, listing results, the IPOs it
+// watches (named first in briefs) and its price alerts. Keyed by the subscription's endpoint, which only that
+// browser knows; never linked to PANs or an account.
+const MAX_WATCH = 100, MAX_ALERTS = 20;
+const METRICS = ["gmp", "gmpPct", "sub"];
+const cleanText = (v, max) => String(v ?? "").slice(0, max);
+
+function cleanPrefs(raw = {}) {
+  const watch = (Array.isArray(raw.watch) ? raw.watch : []).map(k => cleanText(k, 80)).filter(Boolean).slice(0, MAX_WATCH);
+  const alerts = (Array.isArray(raw.alerts) ? raw.alerts : []).map(a => ({
+    id: cleanText(a?.id, 40).replace(/[^\w-]/g, ""),
+    key: cleanText(a?.key, 80),
+    name: cleanText(a?.name, 120),
+    metric: METRICS.includes(a?.metric) ? a.metric : null,
+    above: Number(a?.above)
+  })).filter(a => a.id && a.key && a.metric && Number.isFinite(a.above)).slice(0, MAX_ALERTS);
+  return { briefs: raw.briefs !== false, listing: raw.listing !== false, watch, alerts };
+}
+
+async function savePrefs(req, res) {
+  const endpoint = String(req.body?.endpoint || "");
+  if (!endpoint) return res.status(400).json({ success: false, error: "Missing endpoint." });
+  const prefs = cleanPrefs(req.body?.prefs);
+  try {
+    const sub = await storeLib.store().getWebSub(endpoint);
+    if (!sub) return res.status(404).json({ success: false, error: "Alerts are not on for this device." });
+    // Forget fired alerts that were removed, so setting the same alert again can fire again
+    const ids = new Set(prefs.alerts.map(a => a.id));
+    await storeLib.store().updateWebSub(endpoint, { prefs, firedAlerts: (sub.firedAlerts || []).filter(id => ids.has(id)) });
+    res.json({ success: true, prefs });
+  } catch (err) {
+    console.error("[PUSH] prefs:", err.message);
+    res.status(500).json({ success: false, error: "Could not save your alert settings." });
+  }
+}
+
+module.exports = { publicKey, subscribe, unsubscribe, test, savePrefs, cleanPrefs };

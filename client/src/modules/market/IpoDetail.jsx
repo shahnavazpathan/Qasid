@@ -7,6 +7,9 @@ import { countdown, estimate, issuePrice, lotTable, minInvestment, shareText, to
 import { useAllotment } from "../allotment/allotment.controller.jsx";
 import { QuickCheck } from "../allotment/QuickCheck.jsx";
 import { useAlerts } from "../alerts/alerts.controller.jsx";
+import { PriceAlertDialog } from "../alerts/PriceAlertDialog.jsx";
+import { ApplicationDialog } from "../tracker/ApplicationDialog.jsx";
+import { useT } from "../../shared/i18n/i18n.jsx";
 import { ipoId, useIpoDetail } from "./market.controller.jsx";
 import { marketService } from "./market.service.js";
 
@@ -341,8 +344,11 @@ function DocsTab({ ipo, detail }) {
 export function IpoDetail({ ipo: base, onCheckAllotment, onBack }) {
   const { detail, loading } = useIpoDetail(base);
   const { findFor } = useAllotment();
-  const { isWatched, toggleWatch } = useAlerts();
+  const { isWatched, toggleWatch, alertsFor } = useAlerts();
   const toast = useToast();
+  const t = useT();
+  const [alertOpen, setAlertOpen] = useState(false);
+  const [trackOpen, setTrackOpen] = useState(false);
   const ipo = useMemo(() => ({ ...base, ...(detail || {}), subscription: detail?.subscription || base.subscription }), [base, detail]);
   const allotment = findFor(ipo.name);
   const [tab, setTab] = useState(allotment ? "allotment" : "overview");
@@ -402,16 +408,28 @@ export function IpoDetail({ ipo: base, onCheckAllotment, onBack }) {
           <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
             <Icon name="clock" className="size-4" />{countdown(ipo) || (ipo.listingDate ? `Listed ${date(ipo.listingDate, true)}` : "")}
           </span>
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap justify-end gap-2">
+            {ipo.status !== "listed" && (
+              <button onClick={() => setAlertOpen(true)} className={`h-9 px-3 inline-flex items-center gap-1.5 rounded-xl text-[13px] font-bold ${alertsFor(ipo.name).length ? "bg-brand text-on-brand" : "bg-surface/85 hover:bg-surface"}`}>
+                <Icon name="bell" className="size-4" />{t("Alert")}
+              </button>
+            )}
+            {ipo.status !== "upcoming" && (
+              <button onClick={() => setTrackOpen(true)} className="h-9 px-3 inline-flex items-center gap-1.5 rounded-xl text-[13px] font-bold bg-surface/85 hover:bg-surface">
+                <Icon name="chart" className="size-4" />{t("Track")}
+              </button>
+            )}
             <button onClick={() => toggleWatch(ipo.name)} aria-pressed={watched} className={`h-9 px-3 inline-flex items-center gap-1.5 rounded-xl text-[13px] font-bold ${watched ? "bg-brand text-on-brand" : "bg-surface/85 hover:bg-surface"}`}>
-              <Icon name="star" filled={watched} className="size-4" />{watched ? "Watching" : "Watch"}
+              <Icon name="star" filled={watched} className="size-4" />{watched ? t("Watching") : t("Watch")}
             </button>
             <button onClick={share} className="h-9 px-3 inline-flex items-center gap-1.5 rounded-xl text-[13px] font-bold bg-surface/85 hover:bg-surface">
-              <Icon name="share" className="size-4" />Share
+              <Icon name="share" className="size-4" />{t("Share")}
             </button>
           </div>
         </div>
       </header>
+      <PriceAlertDialog ipo={ipo} open={alertOpen} onClose={() => setAlertOpen(false)} />
+      <ApplicationDialog open={trackOpen} presetIpo={ipo} onClose={() => setTrackOpen(false)} onSaved={() => toast(t("Saved in your IPO tracker"), { label: t("Open"), run: () => { location.hash = "/tracker"; } }, "success")} />
 
       <div className="pt-6 pb-4">
         <Tabs items={tabs} value={tab} onChange={setTab} size="sm" label="IPO sections" className="mb-5" />

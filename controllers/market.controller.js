@@ -1,5 +1,6 @@
 // IPO market data (calendar, subscription, GMP, filings)
 const market = require("../lib/market");
+const insights = require("../lib/insights");
 
 async function board(req, res) {
   try {
@@ -45,4 +46,16 @@ async function drhpFilings(req, res) {
   }
 }
 
-module.exports = { board, ipoDetail, gmpHistory, drhpFilings };
+// Listing gains and how accurate GMP was (Home card and the /ipo-listing-gains page)
+async function insightsSummary(req, res) {
+  try {
+    // Lazy: pages.controller needs the store, which tests of this module may not set up
+    const { entries } = require("./pages.controller");
+    res.json({ success: true, ...insights.summary(await entries(), { recent: 20 }) });
+  } catch (error) {
+    console.error("[MARKET] insights:", error.message);
+    res.status(502).json({ success: false, error: "Listing history is unavailable right now." });
+  }
+}
+
+module.exports = { board, ipoDetail, gmpHistory, drhpFilings, insightsSummary };

@@ -13,7 +13,7 @@ const cleanNickname = nickname => (nickname && nickname !== LEGACY_NICKNAME ? ni
 // The server keeps at most this many PANs per account
 const MAX_PANS = 50;
 
-const save = list => api.post("/api/user/pans", { pans: list.map(p => ({ pan: p.pan, nickname: cleanNickname(p.nickname), name: p.name || "" })) });
+const save = list => api.post("/api/user/pans", { pans: list.map(p => ({ pan: p.pan, nickname: cleanNickname(p.nickname), name: p.name || "", group: p.group || "" })) });
 
 const PansContext = createContext(null);
 export const usePans = () => useContext(PansContext);
@@ -42,7 +42,7 @@ export function PansProvider({ children }) {
       if (!live || !data.success || !Array.isArray(data.pans)) return;
       syncing.current = true;
 
-      const combined = data.pans.map(p => ({ pan: p.pan, name: p.name || "", nickname: cleanNickname(p.nickname) }));
+      const combined = data.pans.map(p => ({ pan: p.pan, name: p.name || "", nickname: cleanNickname(p.nickname), group: p.group || "" }));
       let hasNewLocal = false;
       let left = 0;
       for (const lp of stored || []) {
@@ -50,6 +50,7 @@ export function PansProvider({ children }) {
         if (hit) {
           // Keep a name this browser already looked up
           if (!hit.name && lp.name) { hit.name = lp.name; hasNewLocal = true; }
+          if (!hit.group && lp.group) { hit.group = lp.group; hasNewLocal = true; }
         } else if (combined.length < MAX_PANS) {
           combined.push(lp);
           hasNewLocal = true;
@@ -154,12 +155,22 @@ export function PansProvider({ children }) {
       for (const r of results) {
         if (!r.success && r.error !== "You have not applied for this IPO.") continue;
         const status = r.success ? (Number(r.data.Allotted) > 0 ? "allotted" : "not-allotted") : "not-applied";
-        const entry = { ipo: ipoName, status, shares: r.success ? Number(r.data.Allotted) || 0 : 0, at: Date.now() };
+        const entry = { ipo: ipoName, status, shares: r.success ? Number(r.data.Allotted) || 0 : 0, applied: r.success ? Number(r.data.Applied) || 0 : 0, at: Date.now() };
         next[r.pan] = [entry, ...(next[r.pan] || []).filter(e => e.ipo !== ipoName)].slice(0, 30);
       }
       return next;
     });
   }, [setHistory]);
+
+  // Family member a PAN belongs to ("Mom", "Self"...): groups results and the tracker's profit by person
+  const setGroup = useCallback((pan, group) => {
+    persist(latest.current.map(p => (p.pan === pan ? { ...p, group: String(group || "").trim().slice(0, 30) } : p)));
+  }, [persist]);
+  const memberFor = useCallback(pan => {
+    const p = pans.find(x => x.pan === pan);
+    return p ? p.group || p.nickname || p.name || "" : "";
+  }, [pans]);
+  const groups = useMemo(() => [...new Set(pans.map(p => p.group).filter(Boolean))], [pans]);
 
   const labelFor = useCallback(pan => {
     const p = pans.find(x => x.pan === pan);
@@ -167,8 +178,8 @@ export function PansProvider({ children }) {
   }, [pans]);
 
   const value = useMemo(
-    () => ({ pans, selected, add, remove, toggle, selectAll, learnNames, labelFor, history, recordHistory }),
-    [pans, selected, add, remove, toggle, selectAll, learnNames, labelFor, history, recordHistory]
+    () => ({ pans, selected, add, remove, toggle, selectAll, learnNames, labelFor, history, recordHistory, setGroup, memberFor, groups }),
+    [pans, selected, add, remove, toggle, selectAll, learnNames, labelFor, history, recordHistory, setGroup, memberFor, groups]
   );
   return <PansContext.Provider value={value}>{children}</PansContext.Provider>;
 }

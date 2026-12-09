@@ -13,8 +13,30 @@ const OUTCOME = {
   "not-applied": "bg-raised text-ink-3"
 };
 
+// "Belongs to": the family member a PAN is for, used to group allotment results and the tracker's profit
+function MemberField({ pan, value, groups, onSave }) {
+  const [draft, setDraft] = useState(value || "");
+  const commit = () => { if ((draft || "").trim() !== (value || "")) onSave(pan, draft); };
+  return (
+    <div className="pl-[54px] mb-3">
+      <label className="text-[12.5px] font-semibold text-ink-3" htmlFor={`member-${pan}`}>Belongs to (family member)</label>
+      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+        <input
+          id={`member-${pan}`} list="pan-members" value={draft} onChange={e => setDraft(e.target.value)} onBlur={commit}
+          onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); commit(); e.currentTarget.blur(); } }}
+          placeholder="Self, Mom, Dad…" maxLength={30}
+          className="h-9 w-40 px-3 rounded-xl bg-raised text-[13.5px] font-semibold outline-none focus:ring-2 focus:ring-brand"
+        />
+        {groups.filter(g => g !== value).slice(0, 5).map(g => (
+          <button key={g} onClick={() => { setDraft(g); onSave(pan, g); }} className="h-8 px-2.5 rounded-lg bg-raised text-[12.5px] font-semibold text-ink-2 hover:text-ink">{g}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function PansView() {
-  const { pans, remove, history } = usePans();
+  const { pans, remove, history, setGroup, groups } = usePans();
   const { signedIn, consentNeeded } = useAuth();
   const toast = useToast();
   const [masked, setMasked] = useStoredState("maskPans", false);
@@ -68,6 +90,7 @@ export function PansView() {
                   <Button size="sm" onClick={exportList}><Icon name="copy" className="size-4" />Export</Button>
                 </div>
               </div>
+              <datalist id="pan-members">{groups.map(g => <option key={g} value={g} />)}</datalist>
               <ul>
                 {pans.map(p => {
                   const past = history[p.pan] || [];
@@ -78,7 +101,10 @@ export function PansView() {
                       <div className="flex items-center gap-3 px-3 py-3">
                         <PanAvatar pan={p.pan} label={p.nickname || p.name} size={42} />
                         <button onClick={() => setOpenPan(expanded ? null : p.pan)} className="min-w-0 flex-1 text-left">
-                          <p className="font-bold text-[15px] truncate">{p.nickname || p.name || "Unnamed"}</p>
+                          <p className="font-bold text-[15px] truncate">
+                            {p.nickname || p.name || "Unnamed"}
+                            {p.group && <span className="ml-2 align-middle inline-flex h-5 px-2 items-center rounded-full bg-brand-soft text-brand text-[11px] font-bold">{p.group}</span>}
+                          </p>
                           <p className="text-[13px] text-ink-3 truncate">
                             <span className="font-mono tracking-wide">{masked ? maskPan(p.pan) : p.pan}</span>
                             {p.nickname && p.name ? ` · ${p.name}` : ""}
@@ -100,6 +126,7 @@ export function PansView() {
                       </div>
                       {expanded && (
                         <div className="px-4 pb-4 animate-fade">
+                          <MemberField pan={p.pan} value={p.group} groups={groups} onSave={setGroup} />
                           {past.length === 0 ? <p className="text-[13px] text-ink-3 pl-[54px]">No checks yet.</p> : (
                             <ul className="pl-[54px] space-y-1.5">
                               {past.map(h => (

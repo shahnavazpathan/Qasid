@@ -6,7 +6,7 @@ import { useToast } from "../../shared/ui/index.js";
 import { useMarket } from "../market/market.controller.jsx";
 import { useAllotment } from "../allotment/allotment.controller.jsx";
 import { usePans } from "../pans/pans.controller.jsx";
-import { disablePush, enablePush, isIos, isStandalone, pushStatus, sendTestPush, syncPush } from "./push.js";
+import { disablePush, enablePush, isIos, isStandalone, pushStatus, sendTestPush, syncPrefs, syncPush } from "./push.js";
 
 const AlertsContext = createContext(null);
 export const useAlerts = () => useContext(AlertsContext);
@@ -26,6 +26,11 @@ export function AlertsProvider({ onOpenAllotment, children }) {
   const { selected: pans } = usePans();
   const [watchlist, setWatchlist] = useStoredState("watchlist", []);
   const [autoCheck, setAutoCheck] = useStoredState("autoCheck", true);
+  // Scheduled notifications: 9:30 AM and 3:30 PM briefs, and listing-day results
+  const [briefs, setBriefs] = useStoredState("pushBriefs", true);
+  const [listingAlerts, setListingAlerts] = useStoredState("pushListing", true);
+  // Price alerts: [{ id, key, name, metric: "gmp" | "gmpPct" | "sub", above }]
+  const [priceAlerts, setPriceAlerts] = useStoredState("priceAlerts", []);
   const [push, setPush] = useState("checking");
   const [busy, setBusy] = useState(false);
   const [installEvent, setInstallEvent] = useState(null);
@@ -89,6 +94,25 @@ export function AlertsProvider({ onOpenAllotment, children }) {
     catch (err) { toast(err.message || "Couldn't send a test alert"); }
   }, [toast]);
 
+  // Keep the server's copy of this device's choices in step (only when alerts are on here)
+  useEffect(() => {
+    if (push !== "on") return;
+    const t = setTimeout(() => {
+      syncPrefs({ briefs, listing: listingAlerts, watch: watchlist, alerts: priceAlerts })
+        .catch(err => console.error("[alerts] Could not save alert settings:", err.message));
+    }, 600);
+    return () => clearTimeout(t);
+  }, [push, briefs, listingAlerts, watchlist, priceAlerts]);
+
+  /* ---------- Price alerts ---------- */
+  const addPriceAlert = useCallback((ipoName, metric, above) => {
+    const alert = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, key: watchKey(ipoName), name: displayName(ipoName), metric, above: Number(above) };
+    setPriceAlerts(prev => [...prev.filter(a => !(a.key === alert.key && a.metric === metric)), alert].slice(-20));
+    return alert;
+  }, [setPriceAlerts]);
+  const removePriceAlert = useCallback(id => setPriceAlerts(prev => prev.filter(a => a.id !== id)), [setPriceAlerts]);
+  const alertsFor = useCallback(name => priceAlerts.filter(a => a.key === watchKey(name)), [priceAlerts]);
+
   /* ---------- Watchlist ---------- */
   const isWatched = useCallback(name => watchlist.includes(watchKey(name)), [watchlist]);
   const toggleWatch = useCallback(name => {
@@ -129,9 +153,10 @@ export function AlertsProvider({ onOpenAllotment, children }) {
 
   const value = useMemo(() => ({
     watchlist, isWatched, toggleWatch, autoCheck, setAutoCheck,
+    briefs, setBriefs, listingAlerts, setListingAlerts, priceAlerts, addPriceAlert, removePriceAlert, alertsFor,
     push, busy, turnOn, turnOff, test, notificationsOn: push === "on",
     canInstall: !!installEvent, install, installed, ios: isIos()
-  }), [watchlist, isWatched, toggleWatch, autoCheck, setAutoCheck, push, busy, turnOn, turnOff, test, installEvent, install, installed]);
+  }), [watchlist, isWatched, toggleWatch, autoCheck, setAutoCheck, briefs, setBriefs, listingAlerts, setListingAlerts, priceAlerts, addPriceAlert, removePriceAlert, alertsFor, push, busy, turnOn, turnOff, test, installEvent, install, installed]);
 
   return <AlertsContext.Provider value={value}>{children}</AlertsContext.Provider>;
 }

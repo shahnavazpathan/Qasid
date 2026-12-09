@@ -101,3 +101,14 @@ export async function sendTestPush() {
   if (!sub) throw new Error("Alerts are not turned on yet.");
   return api.post("/api/push/test", { subscription: sub.toJSON() });
 }
+
+// Sends this device's alert choices (briefs, listing results, watched IPOs, price alerts) to the server.
+// Does nothing when alerts are off on this device.
+export async function syncPrefs(prefs) {
+  if (!pushSupported() || Notification.permission !== "granted") return false;
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = reg && (await reg.pushManager.getSubscription());
+  if (!sub) return false;
+  await api.post("/api/push/prefs", { endpoint: sub.endpoint, prefs });
+  return true;
+}

@@ -123,6 +123,15 @@ async function handlePush(data) {
     }
   }
 
+  // A count on the app icon (where the phone or computer supports it) until Qasid is opened
+  if (data.type === "allotment" || data.type === "listing" || data.type === "price-alert") {
+    try {
+      const unseen = ((await idbGet("badge")) || 0) + 1;
+      await idbSet("badge", unseen);
+      await self.navigator.setAppBadge?.(unseen);
+    } catch {}
+  }
+
   await self.registration.showNotification(title, {
     body,
     icon: "/icons/icon-192.png",

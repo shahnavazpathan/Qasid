@@ -9,14 +9,17 @@ import { AuthProvider, useAuth } from "../shared/auth/auth.jsx";
 import { ConsentDialog, DeleteAccountDialog } from "../shared/auth/AccountDialogs.jsx";
 import { HomeView } from "../modules/home/index.js";
 import { PlannerView } from "../modules/planner/index.js";
+import { TrackerProvider, TrackerView } from "../modules/tracker/index.js";
+import { LangProvider, LangToggle, useT } from "../shared/i18n/i18n.jsx";
 
-const ROUTES = ["home", "ipos", "planner", "allotment", "pans", "ipo"];
+const ROUTES = ["home", "ipos", "planner", "allotment", "tracker", "pans", "ipo"];
 const NAV = [
   { route: "home", label: "Home", icon: "home" },
   { route: "ipos", label: "IPOs", icon: "list" },
   { route: "planner", label: "Planner", icon: "calendar" },
   { route: "allotment", label: "Allotment", icon: "check" },
-  { route: "pans", label: "My PANs", icon: "users" }
+  { route: "tracker", label: "Tracker", icon: "chart" },
+  { route: "pans", label: "My PANs", short: "PANs", icon: "users" }
 ];
 
 function Logo() {
@@ -165,6 +168,7 @@ function Footer() {
 }
 
 function Shell() {
+  const t = useT();
   const [route, go, param] = useHashRoute(ROUTES, "home");
   const market = useMarket();
   const allotment = useAllotment();
@@ -203,22 +207,24 @@ function Shell() {
         <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-line/70">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 h-16 flex items-center gap-6">
             <Logo />
-            <nav aria-label="Main" className="hidden md:flex gap-1 ml-4">
+            <nav aria-label="Main" className="hidden md:flex gap-1 ml-2 lg:ml-4">
               {NAV.map(n => (
                 <a
                   key={n.route}
                   href={`#/${n.route}`}
                   aria-current={page === n.route ? "page" : undefined}
-                  className={`h-10 px-4 inline-flex items-center gap-2 rounded-xl text-[14px] font-semibold transition-colors ${page === n.route ? "bg-brand-soft text-brand" : "text-ink-2 hover:text-ink hover:bg-raised"}`}
+                  title={t(n.label)}
+                  className={`h-10 px-3 lg:px-4 inline-flex items-center gap-2 rounded-xl text-[14px] font-semibold transition-colors ${page === n.route ? "bg-brand-soft text-brand" : "text-ink-2 hover:text-ink hover:bg-raised"}`}
                 >
                   <Icon name={n.icon} className="size-4.5" />
-                  {n.label}
+                  <span className="hidden xl:inline">{t(n.label)}</span>
                   {n.route === "pans" && pans.length > 0 && <span className="text-[11px] opacity-70">{pans.length}</span>}
                 </a>
               ))}
             </nav>
             <div className="ml-auto flex items-center gap-1">
               <GoogleButton />
+              <LangToggle />
               <AlertBell />
               <ThemeToggle />
             </div>
@@ -233,20 +239,21 @@ function Shell() {
             : <SkeletonCards count={3} />)}
           {page === "planner" && <PlannerView onOpenIpo={openIpo} focusId={param} />}
           {page === "allotment" && <AllotmentView />}
+          {page === "tracker" && <TrackerView />}
           {page === "pans" && <PansView />}
           <Footer />
         </main>
 
         <nav aria-label="Main" className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-line pb-[env(safe-area-inset-bottom)]">
-          <div className="grid grid-cols-5 h-16">
+          <div className="grid grid-cols-6 h-16">
             {NAV.map(n => {
               const active = page === n.route;
               return (
-                <a key={n.route} href={`#/${n.route}`} aria-current={active ? "page" : undefined} className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold ${active ? "text-brand" : "text-ink-3"}`}>
-                  <span className={`h-7 w-12 grid place-items-center rounded-full transition-colors ${active ? "bg-brand-soft" : ""}`}>
+                <a key={n.route} href={`#/${n.route}`} aria-current={active ? "page" : undefined} className={`min-w-0 flex flex-col items-center justify-center gap-1 text-[10.5px] font-bold ${active ? "text-brand" : "text-ink-3"}`}>
+                  <span className={`h-7 w-11 grid place-items-center rounded-full transition-colors ${active ? "bg-brand-soft" : ""}`}>
                     <Icon name={n.icon} className="size-5" />
                   </span>
-                  {n.label}
+                  <span className="max-w-full truncate px-0.5">{t(n.short || n.label)}</span>
                 </a>
               );
             })}
@@ -260,17 +267,21 @@ function Shell() {
 
 export default function App() {
   return (
+    <LangProvider>
     <ToastProvider>
       <AuthProvider>
         <PansProvider>
           <AllotmentProvider>
             <MarketProvider>
-              <Shell />
+              <TrackerProvider>
+                <Shell />
+              </TrackerProvider>
               <ConsentDialog />
             </MarketProvider>
           </AllotmentProvider>
         </PansProvider>
       </AuthProvider>
     </ToastProvider>
+    </LangProvider>
   );
 }

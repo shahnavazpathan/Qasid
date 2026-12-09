@@ -2,6 +2,25 @@
 
 All notable changes to Qasid are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-09
+
+### Added
+- **IPO tracker** (new Tracker tab): every application with its allotment and profit or loss at listing, or at
+  the price you sold. Allotment checks add applications automatically; you can also add or edit them by hand.
+  Totals by year and by family member, CSV export and a share image. Kept only on the device.
+- **Family members:** set who each saved PAN belongs to; allotment results and the tracker group by member.
+- **Daily push briefs**, weekdays: 9:30 AM (what opens, closes, allots and lists today) and 3:30 PM (subscription
+  and GMP at market close, and what opens or allots tomorrow). Watched IPOs come first. Can be turned off.
+- **Listing-day results** push: how each IPO listed against its GMP.
+- **Price alerts:** a push when an IPO's GMP (₹ or %) or subscription goes above a level you set.
+- **GMP accuracy** card on the home screen, and `/ipo-listing-gains` pages by year with the full listing record.
+- **Share images** for allotment results.
+- **Hindi** language option (अ/En in the header).
+- A count on the app icon for new results, cleared when Qasid is opened (where the device supports it).
+
+### Changed
+- The privacy policy describes the alert choices (watchlist and price alerts) now stored with the push address.
+
 ## [1.2.0] - 2026-12-09
 
 ### Added
