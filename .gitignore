@@ -36,3 +36,9 @@ node_modules/
 payload.json
 brief.md
 PRODUCT.md
+
+# Android build output (the APK is attached to GitHub Releases) and signing keys (never commit them)
+android/dist/
+*.jks
+*.keystore
+keystore-password.txt

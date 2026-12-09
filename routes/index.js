@@ -1,7 +1,7 @@
 // Mounts every route on the app. Push routes come before the static site, exactly as before the split.
 const express = require("express");
 const path = require("path");
-const { WEB_ROOT } = require("../config");
+const { WEB_ROOT, ANDROID_PACKAGE, ANDROID_CERT_SHA256 } = require("../config");
 const alerts = require("../lib/alerts");
 
 function mountRoutes(app) {
@@ -9,6 +9,14 @@ function mountRoutes(app) {
   app.use("/api", require("./account.routes"));
   app.use("/v1", require("./v1.routes"));
   app.use(require("./pages.routes"));
+  // Digital Asset Links: proves the Android app belongs to this site, so it opens without Chrome's address bar
+  // (express.static skips dot-folders such as .well-known, hence a route)
+  app.get("/.well-known/assetlinks.json", (req, res) => {
+    res.set("Cache-Control", "public, max-age=3600").json([{
+      relation: ["delegate_permission/common.handle_all_urls"],
+      target: { namespace: "android_app", package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: ANDROID_CERT_SHA256 }
+    }]);
+  });
   app.use(express.static(WEB_ROOT));
   app.use("/api", require("./allotment.routes"));
   app.use("/api/market", require("./market.routes"));

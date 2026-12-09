@@ -9,6 +9,8 @@
 
 <a href="https://qasid.thevellora.co.in"><img alt="Open Qasid" src="https://img.shields.io/badge/Open%20Qasid-DC2626?style=for-the-badge&logoColor=white" /></a>
 &nbsp;
+<a href="https://github.com/shahnavazpathan/Qasid/releases/latest"><img alt="Download the Android app" src="https://img.shields.io/badge/Android-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" /></a>
+&nbsp;
 <img alt="Installable PWA" src="https://img.shields.io/badge/Installable-PWA-111111?style=for-the-badge" />
 
 <img alt="Node.js" src="https://img.shields.io/badge/Node.js-Express%205-339933?logo=nodedotjs&logoColor=white" />
@@ -17,8 +19,10 @@
 <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white" />
 <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" />
 <img alt="Private API" src="https://img.shields.io/badge/API-private-111111" />
+<a href="https://github.com/shahnavazpathan/Qasid/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/shahnavazpathan/Qasid?color=DC2626" /></a>
+<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue" /></a>
 
-[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Running locally](#running-locally) · [Deployment](#deployment)
+[Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Android app](#android-app) · [Running locally](#running-locally) · [Deployment](#deployment) · [License](#license)
 
 </div>
 
@@ -170,6 +174,20 @@ client/src/modules/       home, market, planner, allotment, pans, alerts
 client/public/            Logo, icons, manifest, service worker, policy pages
 ```
 
+## Android app
+
+Download **`Qasid-<version>.apk`** from the [latest release](https://github.com/shahnavazpathan/Qasid/releases/latest) and open it on your phone (allow "Install unknown apps" for your browser or file manager when asked).
+
+The app is a [Trusted Web Activity](https://developer.chrome.com/docs/android/trusted-web-activity): it opens the site full screen in Chrome, so Google sign-in, saved PANs, push alerts and updates are the same as on the website, and the APK is only about 0.5 MB. Chrome hides its address bar after checking [`/.well-known/assetlinks.json`](https://qasid.thevellora.co.in/.well-known/assetlinks.json), which names the app and its signing key.
+
+Build it yourself (JDK 17, Android build-tools 34 and platform 34; no Gradle needed):
+
+```bash
+TOOLS=/path/to/tools KEYSTORE=/path/to/qasid.jks bash android/build-apk.sh   # writes android/dist/Qasid-<version>.apk
+```
+
+The version is in `android/version.properties`. Every update must be signed with the same key, or it won't install over the old one. If you sign with your own key, put its SHA-256 fingerprint in the `ANDROID_CERT_SHA256` environment variable on the server.
+
 ## Running locally
 
 Requires **Node.js 20 or newer**.
@@ -216,6 +234,7 @@ Qasid runs on Render as a Node web service: build command `npm install`, start c
 | `EXTRA_ORIGINS` | More allowed site addresses, separated by commas |
 | `NSE_DISABLED` | Set to `1` to skip NSE, which blocks most cloud servers; details then come from BSE, then Chittorgarh |
 | `TRUST_PROXY` | Proxy hops to trust for client IPs (default `1` for Render; `0` when exposed directly) |
+| `ANDROID_CERT_SHA256` | Optional. SHA-256 fingerprint(s) of the Android app's signing key, comma separated, for `/.well-known/assetlinks.json` (default: the key the released APK is signed with) |
 
 The site lives at **qasid.thevellora.co.in**. Visits to the other addresses (`ipo.thevellora.co.in`, the `onrender.com` one) are redirected there, because Google sign-in only accepts that address.
 
@@ -228,6 +247,11 @@ Create `lib/registrars/<name>.js` exporting `{ id, tag, label, website, concurre
 `checkPan(ipo, pan)` returns `{ status: "found" | "not_applied" | "error", name, applied, allotted, applications }`.
 
 </details>
+
+
+## License
+
+[MIT](LICENSE) © 2026 shahnavazpathan. Version history is in the [changelog](CHANGELOG.md).
 
 ---
 

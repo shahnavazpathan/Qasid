@@ -48,6 +48,9 @@ async function run() {
   check(res.status === 200 && cookie.startsWith("qs="), "page load hands out a session cookie");
   // Strict cookies are held back when the installed app is opened from the home screen, which signed users out
   check(/;\s*SameSite=Lax/i.test(res.headers.get("set-cookie") || ""), "session cookie is SameSite=Lax (survives app reopen)");
+  res = await get("/.well-known/assetlinks.json");
+  const links = await json(res);
+  check(res.status === 200 && links?.[0]?.target?.package_name === "in.co.thevellora.qasid", "assetlinks.json names the Android app");
 
   console.log("\nWebsite API gate");
   res = await get("/api/market/", browser());

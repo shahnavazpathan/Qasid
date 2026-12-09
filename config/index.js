@@ -23,6 +23,12 @@ module.exports = {
   // Session cookies are signed with SESSION_SECRET, or a secret generated once and kept in the database
   SESSION_SECRET: process.env.SESSION_SECRET || null,
 
+  // The Android app (android/): its package and the SHA-256 fingerprint(s) of the key it is signed with.
+  // Published in /.well-known/assetlinks.json so Chrome opens the app full screen, without an address bar.
+  ANDROID_PACKAGE: "in.co.thevellora.qasid",
+  ANDROID_CERT_SHA256: (process.env.ANDROID_CERT_SHA256 || "7B:B7:F6:04:72:BE:22:B0:2E:E5:2C:DF:13:5B:22:BE:75:E0:A6:8D:69:7D:C0:CB:FA:B1:C7:45:58:AA:3D:35")
+    .split(",").map(s => s.trim()).filter(Boolean),
+
   // OAuth client that Google sign-in tokens must be issued for
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || null,
 
