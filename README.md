@@ -272,7 +272,7 @@ Qasid runs on Render as a Node web service: build command `npm install`, start c
 | `TRUST_PROXY` | Proxy hops to trust for client IPs (default `1` for Render; `0` when exposed directly) |
 | `ANDROID_CERT_SHA256` | Optional. SHA-256 fingerprint(s) of the Android app's signing key, comma separated, for `/.well-known/assetlinks.json` (default: the key the released APK is signed with) |
 
-The site lives at **qasid.thevellora.co.in**. Visits to the other addresses (`ipo.thevellora.co.in`, the `onrender.com` one) are redirected there, because Google sign-in only accepts that address.
+The site lives at **qasid.thevellora.co.in**. Visits to the other addresses (`thevellora.co.in`, `www.thevellora.co.in`, `ipo.thevellora.co.in`, the `onrender.com` one) are redirected there, because Google sign-in only accepts that address.
 
 <details>
 <summary><b>Adding a registrar</b></summary>

@@ -2,6 +2,12 @@
 
 All notable changes to Qasid are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-09
+
+### Changed
+- `thevellora.co.in` and `www.thevellora.co.in` redirect to Qasid, and `/ads.txt` is answered on every address
+  without a redirect, so AdSense finds it on the root domain.
+
 ## [1.3.1] - 2026-12-09
 
 ### Changed

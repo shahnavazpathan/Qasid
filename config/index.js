@@ -61,5 +61,5 @@ module.exports = {
 
   // The only address Google sign-in accepts; the others redirect here
   MAIN_HOST: "qasid.thevellora.co.in",
-  OTHER_HOSTS: ["ipo.thevellora.co.in", "qasid-x637.onrender.com"]
+  OTHER_HOSTS: ["thevellora.co.in", "www.thevellora.co.in", "ipo.thevellora.co.in", "qasid-x637.onrender.com"]
 };
