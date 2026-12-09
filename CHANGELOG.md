@@ -8,6 +8,7 @@ All notable changes to Qasid are listed here. Versions follow [Semantic Versioni
 - Notifications are short: a title that says what matters and one short line under it, with at most two IPO
   names. The morning brief leads with the most urgent event (IPOs closing today, then listings at 10 AM,
   allotments, openings); the 3:30 PM brief shows the top IPO closing today with its subscription and GMP.
+- Android app 1.3.1 (build 2): same app, version number in step with the site.
 
 ## [1.3.0] - 2026-12-09
 
