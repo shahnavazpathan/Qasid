@@ -15,17 +15,17 @@ function Stat({ label, children, className = "" }) {
 
 export function GmpBlock({ ipo, compact = false }) {
   const e = estimate(ipo);
-  if (!e) return <span className="text-[13px] text-ink-3">GMP —</span>;
+  if (!e) return <span className="text-[13px] text-ink-3">Unlisted price* —</span>;
   const tone = e.gmp > 0 ? "text-gain" : e.gmp < 0 ? "text-loss" : "text-ink-3";
   const trend = (ipo.gmpTrend || []).map(p => p.gmp);
   return (
     <div className="flex items-end justify-between gap-3">
       <div>
-        <p className="text-[10.5px] font-semibold uppercase tracking-wide text-ink-3">GMP · Est. listing</p>
+        <p className="text-[10.5px] font-semibold uppercase tracking-wide text-ink-3">Unlisted price*</p>
         <p className={`text-[17px] font-extrabold leading-tight ${tone}`}>
-          {e.gmp > 0 ? "+" : ""}₹{num(e.gmp)} <span className="text-[13px] font-bold">({e.pct > 0 ? "+" : ""}{e.pct.toFixed(1)}%)</span>
+          {rupees(e.price)} <span className="text-[13px] font-bold">({e.pct > 0 ? "+" : ""}{e.pct.toFixed(1)}%)</span>
         </p>
-        {!compact && <p className="text-[12px] text-ink-3">≈ {rupees(e.price)}{e.perLot ? ` · ${e.perLot >= 0 ? "+" : "−"}₹${num(Math.abs(e.perLot))}/lot` : ""}</p>}
+        {!compact && <p className="text-[12px] text-ink-3">{e.gmp >= 0 ? "+" : "−"}₹{num(Math.abs(e.gmp))} over issue price{e.perLot ? ` · ${e.perLot >= 0 ? "+" : "−"}₹${num(Math.abs(e.perLot))}/lot` : ""}</p>}
       </div>
       {trend.length > 1 && <Sparkline values={trend} className={tone} />}
     </div>

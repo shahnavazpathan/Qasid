@@ -139,7 +139,7 @@ function useGmpHistory(ipo) {
 function GmpTab({ ipo }) {
   const e = estimate(ipo);
   const series = useGmpHistory(ipo);
-  if (!e) return <Card><p className="text-ink-3">No grey market premium reported for this IPO yet.</p></Card>;
+  if (!e) return <Card><p className="text-ink-3">No unlisted price reported for this IPO yet.</p></Card>;
   const tone = e.gmp > 0 ? "text-gain" : e.gmp < 0 ? "text-loss" : "text-ink-3";
   const lots = ipo.type === "SME" ? 2 : 1;
   const price = issuePrice(ipo);
@@ -149,12 +149,12 @@ function GmpTab({ ipo }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <Fact label="Current GMP" value={`${e.gmp > 0 ? "+" : ""}₹${num(e.gmp)}`} accent={tone} />
+        <Fact label="Unlisted price*" value={rupees(e.price)} accent={tone} />
+        <Fact label="Premium over issue" value={`${e.gmp > 0 ? "+" : ""}₹${num(e.gmp)}`} accent={tone} />
         <Fact label="Expected gain" value={`${e.pct > 0 ? "+" : ""}${e.pct.toFixed(2)}%`} accent={tone} />
-        <Fact label="Est. listing price" value={rupees(e.price)} />
         <Fact label={`Est. profit (${lots} lot${lots > 1 ? "s" : ""})`} value={e.perLot !== null ? `${e.perLot >= 0 ? "+" : "−"}₹${num(Math.abs(e.perLot * lots))}` : "—"} accent={tone} />
       </div>
-      <Card title="GMP trend" icon="trendUp">
+      <Card title="Premium trend" icon="trendUp">
         {points.length > 1 ? (
           <>
             <LineChart points={points} format={v => `₹${v}`} className={tone} />
@@ -165,18 +165,24 @@ function GmpTab({ ipo }) {
             </div>
           </>
         ) : (
-          <p className="text-[14px] text-ink-3">{ipo.gmpPath ? "Loading GMP history…" : "Only today's GMP is available for this IPO so far."}</p>
+          <p className="text-[14px] text-ink-3">Only today's unlisted price is available so far. Qasid records it every day, so the trend shows from the second day.</p>
         )}
-        {ipo.gmpUpdated && <p className="mt-3 text-[12.5px] text-ink-3">Last GMP update {ipo.gmpUpdated}</p>}
+        {ipo.unlistedDisputed && <p className="mt-3 text-[12.5px] font-semibold text-loss">Sources disagree on this IPO's unlisted price. Treat it with extra caution.</p>}
+        {(ipo.gmpUpdated || ipo.unlistedSources?.length) && (
+          <p className="mt-3 text-[12.5px] text-ink-3">
+            {ipo.gmpUpdated ? `Updated ${ipo.gmpUpdated}` : ""}
+            {ipo.unlistedSources?.length ? `${ipo.gmpUpdated ? " · " : ""}Source: ${ipo.unlistedSources.map(s => `${s.source} ₹${num(s.price, 2)}`).join(", ")}` : ""}
+          </p>
+        )}
       </Card>
       {series.length > 1 && (
-        <Card title="Day-wise GMP" icon="calendar">
+        <Card title="Day-wise unlisted price" icon="calendar">
           <table className="w-full text-[14px]">
             <thead>
               <tr className="text-ink-3 text-[11.5px] uppercase tracking-wide">
                 <th className="text-left font-semibold pb-2">Date</th>
-                <th className="text-right font-semibold pb-2">GMP</th>
-                <th className="text-right font-semibold pb-2">Est. listing</th>
+                <th className="text-right font-semibold pb-2">Premium</th>
+                <th className="text-right font-semibold pb-2">Unlisted price</th>
                 <th className="text-right font-semibold pb-2">Change</th>
               </tr>
             </thead>
@@ -201,7 +207,7 @@ function GmpTab({ ipo }) {
       )}
       <p className="flex gap-2 text-[12.5px] text-ink-3 px-1">
         <Icon name="info" className="size-4 shrink-0 mt-0.5" />
-        GMP is an unofficial grey-market indicator and often changes before listing. It is not investment advice.
+        * Unlisted price is the unofficial price at which the shares are reported to trade before listing, as published by IPO trackers. It is not exchange data, can be wrong and often changes before listing. It is not investment advice.
       </p>
     </div>
   );
@@ -299,7 +305,7 @@ function CalculatorTab({ ipo }) {
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <Fact label="You pay (upper band)" value={`₹${num(shares * price)}`} />
           <Fact
-            label="Est. profit at GMP"
+            label="Est. profit at unlisted price"
             value={e ? `${e.gmp >= 0 ? "+" : "−"}₹${num(Math.abs(e.gmp * shares))}` : "—"}
             accent={e ? (e.gmp >= 0 ? "text-gain" : "text-loss") : ""}
           />
@@ -358,7 +364,7 @@ export function IpoDetail({ ipo: base, onCheckAllotment, onBack }) {
   const tabs = [
     { value: "overview", label: "Overview" },
     allotment && { value: "allotment", label: "Allotment", tone: "open" },
-    { value: "gmp", label: "GMP", tone: "brand" },
+    { value: "gmp", label: "Unlisted price", tone: "brand" },
     { value: "subscription", label: "Subscription", tone: "brand" },
     { value: "calc", label: "Calculator", tone: "brand" },
     { value: "docs", label: "Documents", tone: "brand" }
@@ -396,8 +402,8 @@ export function IpoDetail({ ipo: base, onCheckAllotment, onBack }) {
             <p className="font-bold text-[14px]">{priceBand(ipo)}</p>
           </div>
           <div className="rounded-2xl bg-surface/85 px-3 py-2.5">
-            <p className="text-[10.5px] uppercase tracking-wide text-ink-3 font-semibold">GMP</p>
-            <p className="font-bold text-[14px]">{e ? `${e.gmp >= 0 ? "+" : ""}₹${num(e.gmp)} (${e.pct.toFixed(1)}%)` : "—"}</p>
+            <p className="text-[10.5px] uppercase tracking-wide text-ink-3 font-semibold">Unlisted price*</p>
+            <p className="font-bold text-[14px]">{e ? `${rupees(e.price)} (${e.pct >= 0 ? "+" : ""}${e.pct.toFixed(1)}%)` : "—"}</p>
           </div>
           <div className="rounded-2xl bg-surface/85 px-3 py-2.5">
             <p className="text-[10.5px] uppercase tracking-wide text-ink-3 font-semibold">Subscribed</p>

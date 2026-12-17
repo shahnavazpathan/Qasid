@@ -5,7 +5,7 @@ import { useT } from "../../shared/i18n/i18n.jsx";
 
 const pct = n => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`;
 
-// "How accurate is GMP?" from every IPO Qasid saw list, plus this year's listing record
+// "How accurate is the unlisted price?" from every IPO Qasid saw list, plus this year's listing record
 export function InsightsCard() {
   const t = useT();
   const [data, setData] = useState(null);
@@ -22,8 +22,8 @@ export function InsightsCard() {
       <div className="flex items-start gap-3">
         <span className="size-11 shrink-0 grid place-items-center rounded-2xl bg-listed text-on-brand"><Icon name="chart" className="size-5" /></span>
         <div className="min-w-0">
-          <h2 className="font-extrabold text-[17px] leading-snug">{t("How accurate is GMP?")}</h2>
-          <p className="text-[13px] text-ink-3">{t("Last GMP before listing vs the real listing gain, {n} IPOs", { n: a.count })}</p>
+          <h2 className="font-extrabold text-[17px] leading-snug">{t("How accurate is the unlisted price?")}</h2>
+          <p className="text-[13px] text-ink-3">{t("Last unlisted price before listing vs the real listing gain, {n} IPOs", { n: a.count })}</p>
         </div>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2">
@@ -47,7 +47,7 @@ export function InsightsCard() {
         </p>
       )}
       <a href="/ipo-listing-gains" className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-bold text-brand hover:underline">
-        {t("All listing gains and GMP accuracy")}<Icon name="arrowRight" className="size-4" />
+        {t("All listing gains and unlisted price accuracy")}<Icon name="arrowRight" className="size-4" />
       </a>
     </section>
   );

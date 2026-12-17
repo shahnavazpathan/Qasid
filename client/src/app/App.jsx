@@ -155,9 +155,9 @@ function Footer() {
       <div className="flex items-center gap-2"><Logo /></div>
       <p>Data: NSE, SEBI, registrars{m.board?.sources ? `, ${m.board.sources.filter(s => s !== "NSE").join(", ")}` : ""}. Refreshed every minute.</p>
       {down.length > 0 && <p className="text-closed">Temporarily unavailable: {down.join(", ")}</p>}
-      <p>GMP is unofficial grey-market data and only indicative. Qasid is not registered with SEBI and nothing here is investment advice.</p>
+      <p>* Unlisted price is unofficial pre-listing data reported by IPO trackers and only indicative. Qasid is not registered with SEBI and nothing here is investment advice.</p>
       <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-        <a href="/ipo" className="font-semibold text-ink-2 hover:text-ink">IPO GMP list</a>
+        <a href="/ipo" className="font-semibold text-ink-2 hover:text-ink">IPO list</a>
         <a href="/check-allotment-multiple-pan" className="font-semibold text-ink-2 hover:text-ink">Allotment for multiple PANs</a>
         <a href="https://rapidapi.com/Eternity2305/api/indian-ipo-data" target="_blank" rel="noopener" className="font-semibold text-ink-2 hover:text-ink">IPO data API</a>
         <a href="/terms.html" className="font-semibold text-ink-2 hover:text-ink">Terms of Service</a>

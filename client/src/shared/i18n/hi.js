@@ -1,4 +1,4 @@
-// Hindi text, keyed by the English it replaces. IPO, GMP, PAN and other market words stay as Indian investors use them.
+// Hindi text, keyed by the English it replaces. IPO, PAN and other market words stay as Indian investors use them.
 // Anything missing here simply shows in English.
 export const HI = {
   // Navigation
@@ -17,7 +17,7 @@ export const HI = {
   "View all": "सभी देखें",
   "All": "सभी",
   "Upcoming": "आने वाले",
-  "Top GMP": "सबसे ज़्यादा GMP",
+  "Top unlisted premium": "सबसे ज़्यादा अनलिस्टेड प्रीमियम",
   "Recent listings": "हाल की लिस्टिंग",
   "Which IPO should you apply to?": "किस IPO में अप्लाई करें?",
   "Never miss an allotment": "कोई अलॉटमेंट न छूटे",
@@ -28,14 +28,14 @@ export const HI = {
   "Track your IPO profit": "अपना IPO मुनाफ़ा ट्रैक करें",
   "{a} allotments from {n} applications. See it by family member.": "{n} आवेदनों में से {a} अलॉटमेंट। परिवार के हर सदस्य का हिसाब देखें।",
   "Every allotment check adds your applications automatically, with profit at listing.": "हर अलॉटमेंट चेक आपके आवेदन अपने आप जोड़ता है, लिस्टिंग पर मुनाफ़े के साथ।",
-  "How accurate is GMP?": "GMP कितना सही होता है?",
-  "Last GMP before listing vs the real listing gain, {n} IPOs": "लिस्टिंग से पहले का आख़िरी GMP बनाम असली लिस्टिंग गेन, {n} IPO",
+  "How accurate is the unlisted price?": "अनलिस्टेड प्राइस कितना सही होता है?",
+  "Last unlisted price before listing vs the real listing gain, {n} IPOs": "लिस्टिंग से पहले का आख़िरी अनलिस्टेड प्राइस बनाम असली लिस्टिंग गेन, {n} IPO",
   "within ±5 points": "±5 पॉइंट के अंदर",
   "average miss (points)": "औसत अंतर (पॉइंट)",
   "right direction": "सही दिशा",
   "{year}: {n} listings, average listing gain {avg}, {pos}% listed above issue price.": "{year}: {n} लिस्टिंग, औसत लिस्टिंग गेन {avg}, {pos}% इश्यू प्राइस से ऊपर लिस्ट हुए।",
   "Best": "सबसे अच्छा",
-  "All listing gains and GMP accuracy": "सभी लिस्टिंग गेन और GMP की सटीकता",
+  "All listing gains and unlisted price accuracy": "सभी लिस्टिंग गेन और अनलिस्टेड प्राइस की सटीकता",
 
   // Alerts
   "Allotment alerts are on": "अलॉटमेंट अलर्ट चालू हैं",
@@ -48,19 +48,19 @@ export const HI = {
   "The notification shows how many of your PANs got shares": "सूचना में दिखेगा कि आपके कितने PAN को शेयर मिले",
   "Add PANs below to get results right in the notification": "नतीजे सीधे सूचना में पाने के लिए नीचे PAN जोड़ें",
   "Daily IPO briefs": "रोज़ का IPO अपडेट",
-  "9:30 AM: what opens, closes, allots and lists today. 3:30 PM: subscription and GMP at market close. Weekdays only.":
-    "सुबह 9:30: आज क्या खुल रहा है, बंद हो रहा है, अलॉट और लिस्ट हो रहा है। दोपहर 3:30: बाज़ार बंद होने पर सब्सक्रिप्शन और GMP। सिर्फ़ सोमवार से शुक्रवार।",
+  "9:30 AM: what opens, closes, allots and lists today. 3:30 PM: subscription and unlisted prices at market close. Weekdays only.":
+    "सुबह 9:30: आज क्या खुल रहा है, बंद हो रहा है, अलॉट और लिस्ट हो रहा है। दोपहर 3:30: बाज़ार बंद होने पर सब्सक्रिप्शन और अनलिस्टेड प्राइस। सिर्फ़ सोमवार से शुक्रवार।",
   "Listing-day results": "लिस्टिंग के दिन के नतीजे",
-  "How each IPO listed, and how that compares with its GMP": "हर IPO कैसे लिस्ट हुआ, और उसके GMP से तुलना",
+  "How each IPO listed, and how that compares with its unlisted price": "हर IPO कैसे लिस्ट हुआ, और उसके अनलिस्टेड प्राइस से तुलना",
   "Price alerts": "प्राइस अलर्ट",
-  "Open any IPO and tap Alert to get notified when its GMP or subscription goes above a level.": "कोई भी IPO खोलें और अलर्ट दबाएँ, जब उसका GMP या सब्सक्रिप्शन किसी लेवल से ऊपर जाए तो सूचना मिलेगी।",
+  "Open any IPO and tap Alert to get notified when its unlisted premium or subscription goes above a level.": "कोई भी IPO खोलें और अलर्ट दबाएँ, जब उसका अनलिस्टेड प्रीमियम या सब्सक्रिप्शन किसी लेवल से ऊपर जाए तो सूचना मिलेगी।",
   "Send test alert": "टेस्ट अलर्ट भेजें",
   "Turn off on this device": "इस डिवाइस पर बंद करें",
   "Price alert": "प्राइस अलर्ट",
   "Alert on": "किस पर अलर्ट",
   "Subscription": "सब्सक्रिप्शन",
-  "GMP %": "GMP %",
-  "GMP ₹": "GMP ₹",
+  "Premium %": "प्रीमियम %",
+  "Premium ₹": "प्रीमियम ₹",
   "now": "अभी",
   "Notify me when it goes above": "इससे ऊपर जाने पर बताएँ",
   "Saving turns on notifications for this device.": "सेव करने पर इस डिवाइस पर सूचनाएँ चालू हो जाएँगी।",
@@ -102,7 +102,7 @@ export const HI = {
   "Check any IPO's allotment for your saved PANs and the ones that applied appear here with their result. You can also add an application by hand.":
     "अपने सेव किए PAN के लिए किसी भी IPO का अलॉटमेंट चेक करें, जिन PAN ने अप्लाई किया वे नतीजे के साथ यहाँ दिखेंगे। आप हाथ से भी आवेदन जोड़ सकते हैं।",
   "Profit / loss": "मुनाफ़ा / नुकसान",
-  "expected from GMP": "GMP के हिसाब से अनुमानित",
+  "expected from unlisted price": "अनलिस्टेड प्राइस के हिसाब से अनुमानित",
   "At listing price, or your selling price": "लिस्टिंग प्राइस पर, या आपके बेचने के भाव पर",
   "Win rate": "सफलता दर",
   "Invested in allotments": "अलॉटमेंट में निवेश",
@@ -114,8 +114,8 @@ export const HI = {
   "lot": "लॉट",
   "listed": "लिस्ट",
   "est.": "अनुमान",
-  "Profit uses the listing price unless you enter the price you sold at. Estimates use today's GMP, which is unofficial. Taxes and charges are not included.":
-    "मुनाफ़ा लिस्टिंग प्राइस से गिना जाता है, जब तक आप बेचने का भाव न डालें। अनुमान आज के GMP से है, जो अनौपचारिक है। टैक्स और चार्ज शामिल नहीं हैं।",
+  "Profit uses the listing price unless you enter the price you sold at. Estimates use today's unlisted price, which is unofficial. Taxes and charges are not included.":
+    "मुनाफ़ा लिस्टिंग प्राइस से गिना जाता है, जब तक आप बेचने का भाव न डालें। अनुमान आज के अनलिस्टेड प्राइस से है, जो अनौपचारिक है। टैक्स और चार्ज शामिल नहीं हैं।",
   "Application removed": "आवेदन हटाया गया",
   "Undo": "वापस लाएँ",
   "My IPO record": "मेरा IPO रिकॉर्ड",

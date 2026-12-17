@@ -48,7 +48,7 @@ export function TrackerView() {
       e.ipo, e.pan, member, e.lots ?? "", e.appliedShares ?? "", statusLabel(e), e.allottedShares ?? "", e.price ?? "",
       e.listingDate ?? "", e.listingPrice ?? "", e.sellPrice ?? "",
       out.profit === null ? "" : Math.round(out.profit), out.pct === null || out.pct === undefined ? "" : out.pct.toFixed(2),
-      out.kind === "realised" ? "listed/sold" : out.kind === "expected" ? "expected from GMP" : ""
+      out.kind === "realised" ? "listed/sold" : out.kind === "expected" ? "expected from unlisted price" : ""
     ])
   ]);
 
@@ -62,7 +62,7 @@ export function TrackerView() {
       bigTone: s.profit < 0 ? "loss" : "gain",
       lines: [
         s.winRate !== null ? `${t("Win rate")} ${s.winRate}%` : null,
-        s.expected ? `${t("Plus")} ${signedMoney(s.expected)} ${t("expected from GMP")}` : null,
+        s.expected ? `${t("Plus")} ${signedMoney(s.expected)} ${t("expected from unlisted price")}` : null,
         total ? `${t("Tracked with Qasid IPO tracker")}` : null
       ].filter(Boolean)
     }, { filename: "qasid-ipo-profit.png", text: `${label}: ${signedMoney(s.profit)}` });
@@ -107,7 +107,7 @@ export function TrackerView() {
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <Tile label={t("Profit / loss")} value={signedMoney(s.profit)} valueClass={tone(s.profit)} sub={s.expected ? `${signedMoney(s.expected)} ${t("expected from GMP")}` : t("At listing price, or your selling price")} />
+            <Tile label={t("Profit / loss")} value={signedMoney(s.profit)} valueClass={tone(s.profit)} sub={s.expected ? `${signedMoney(s.expected)} ${t("expected from unlisted price")}` : t("At listing price, or your selling price")} />
             <Tile label={t("Allotted")} value={`${s.allotted}/${s.applications}`} sub={s.winRate !== null ? `${t("Win rate")} ${s.winRate}%` : null} valueClass="text-gain" />
             <Tile label={t("Invested in allotments")} value={money(s.invested)} />
             <Tile label={t("Blocked, awaiting allotment")} value={money(s.blocked)} />
@@ -155,7 +155,7 @@ export function TrackerView() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[12px] text-ink-3">{t("Profit uses the listing price unless you enter the price you sold at. Estimates use today's GMP, which is unofficial. Taxes and charges are not included.")}</p>
+          <p className="mt-3 text-[12px] text-ink-3">{t("Profit uses the listing price unless you enter the price you sold at. Estimates use today's unlisted price, which is unofficial. Taxes and charges are not included.")}</p>
         </>
       )}
 

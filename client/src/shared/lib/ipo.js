@@ -109,7 +109,7 @@ export function shareText(ipo) {
     `${ipo.name} IPO`,
     ipo.priceMax ? `Price ₹${ipo.priceMin && ipo.priceMin !== ipo.priceMax ? `${ipo.priceMin}–` : ""}${ipo.priceMax}` : null,
     ipo.subscription?.total ? `Subscribed ${Number(ipo.subscription.total).toFixed(2)}x` : null,
-    e ? `GMP ₹${e.gmp} (${e.pct.toFixed(1)}%)` : null
+    e ? `Unlisted price* ₹${Math.round(e.price * 100) / 100} (${e.pct >= 0 ? "+" : ""}${e.pct.toFixed(1)}%)` : null
   ].filter(Boolean);
   return parts.join(" · ");
 }

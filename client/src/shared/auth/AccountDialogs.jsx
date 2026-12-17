@@ -32,7 +32,7 @@ export function ConsentDialog() {
       <ul className="mt-3 space-y-2.5 text-[14px] text-ink-2">
         <li>• Your saved PANs, their nicknames and holder names are kept in your account so they show on every device. You can remove them, or delete your whole account, at any time.</li>
         <li>• When you check an allotment, the PAN is sent only to that IPO's registrar, to fetch your result.</li>
-        <li>• GMP is unofficial grey-market data and can be wrong. Qasid is not registered with SEBI and nothing here is investment advice.</li>
+        <li>• Unlisted prices are unofficial pre-listing data and can be wrong. Qasid is not registered with SEBI and nothing here is investment advice.</li>
       </ul>
       <label className="mt-5 flex items-start gap-3 rounded-2xl bg-raised p-3.5 cursor-pointer">
         <input type="checkbox" checked={ticked} onChange={e => setTicked(e.target.checked)} className="mt-0.5 size-5 accent-[#DC2626] shrink-0" />

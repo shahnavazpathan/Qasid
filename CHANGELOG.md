@@ -2,6 +2,18 @@
 
 All notable changes to Qasid are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-17
+
+### Changed
+- GMP is now shown as the **unlisted price\*** (the expected trading price before listing, like ₹515) with the
+  premium over the issue price (+₹90, +21.2%), and a footnote saying it is unofficial pre-listing data from IPO
+  trackers. Page titles, notifications, the Telegram post, Hindi text, the terms and the SEO pages use the new name.
+- After SEBI's GMP advisory (16 Dec 2026) Investorgain stopped publishing GMP. The unlisted price now comes from
+  IPOWatch's public home page (`lib/unlisted.js`). Figures far outside the price band are thrown away, and with
+  more than one source the board shows their average and warns when they disagree. The IPO page names the source
+  and the time of the last update.
+- The site footer, the SEO pages, `llms.txt` and the README link to the Indian IPO Data API on RapidAPI.
+
 ## [1.3.2] - 2026-12-09
 
 ### Changed

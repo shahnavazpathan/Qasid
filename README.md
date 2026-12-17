@@ -5,7 +5,7 @@
 <br />
 <br />
 
-**Live GMP, subscription, a smart IPO planner and instant allotment results across 10 registrars, on one screen.**
+**Unlisted prices, live subscription, a smart IPO planner and instant allotment results across 10 registrars, on one screen.**
 
 <a href="https://qasid.thevellora.co.in"><img alt="Open Qasid" src="https://img.shields.io/badge/Open%20Qasid-DC2626?style=for-the-badge&logoColor=white" /></a>
 &nbsp;
@@ -51,7 +51,7 @@
 
 #### IPO dashboard
 - **Open, Upcoming, Closed, Listed, Watchlist and DRHP** tabs, with Mainboard and SME filters.
-- **GMP** with estimated listing price and profit per lot, plus a **GMP trend chart**.
+- **Unlisted price\*** (the unofficial pre-listing price) with the premium over the issue price and profit per lot, plus a **trend chart**.
 - **Live subscription by category** (QIB, NII, bNII, sNII, Retail) with day-wise history.
 - Lot calculator, timeline, RHP and anchor documents, and shareable links such as `#/ipo/SYMBOL`.
 
@@ -72,7 +72,7 @@
 - **Google sign-in:** saved PANs, nicknames and holder names follow you to every device. Without signing in, they stay in your browser.
 - **Push notifications** on phone and desktop the moment an allotment is out, even with the app closed.
 - **Auto-check** of your saved PANs as soon as a result is published, and ★ watchlist alerts when an IPO opens, closes or lists.
-- **Daily briefs** at 9:30 AM (what opens, closes, allots and lists today) and 3:30 PM (subscription and GMP at market close), weekdays only, plus **listing-day results** and **price alerts** when an IPO's GMP or subscription crosses your level.
+- **Daily briefs** at 9:30 AM (what opens, closes, allots and lists today) and 3:30 PM (subscription and unlisted prices at market close), weekdays only, plus **listing-day results** and **price alerts** when an IPO's GMP or subscription crosses your level.
 - **Installable** to the home screen, with a dark and a light theme, in **English or Hindi**.
 
 </td>
@@ -90,7 +90,7 @@
 
 #### Listing record
 - [`/ipo-listing-gains`](https://qasid.thevellora.co.in/ipo-listing-gains): how every recent IPO listed, by year.
-- **GMP accuracy score:** how close the last GMP was to the real listing gain, and how often it got the direction right.
+- **Unlisted price accuracy score:** how close the last unlisted price was to the real listing gain, and how often it got the direction right.
 
 </td>
 </tr>
@@ -163,11 +163,12 @@ A separate, read-only `/v1` API with IPO calendar, subscription, listing and SEB
 | Data | Source | Fallback |
 |---|---|---|
 | Allotment results | Each registrar's public allotment page | — |
-| IPO calendar, GMP, SME subscription, allotment and listing dates | Investorgain | Chittorgarh |
+| Unlisted price (grey market premium) | IPOWatch | — |
+| IPO calendar, SME subscription, allotment and listing dates | Investorgain | Chittorgarh |
 | Logos, application count, fresh issue / OFS split | Chittorgarh | — |
 | Symbols, price band, lot, RHP, live mainboard subscription | NSE India | BSE, then Chittorgarh / Investorgain |
 | DRHP / RHP filings | SEBI | — |
-| GMP trend, day-wise subscription | Recorded by Qasid from the sources above | — |
+| Unlisted premium trend, day-wise subscription | Recorded by Qasid from the sources above | — |
 
 ## Tech stack
 
@@ -185,7 +186,8 @@ config/, middleware/      Settings (including LEGAL_VERSION); CORS, API gate and
 routes/, controllers/     API routes: account (sign-in, PANs, agreement, delete), market, allotment, push
 services/                 Registrar list refresh and the allotment monitor
 lib/registrars/*.js       One module per registrar: listIpos() + checkPan()
-lib/market.js             IPO calendar, subscription, GMP, SEBI filings
+lib/market.js             IPO calendar, subscription, unlisted price, SEBI filings
+lib/unlisted.js           Unlisted price from IPO trackers, with a sanity check
 lib/allotments.js         First-seen registry that decides what is a new allotment
 lib/auth.js               Session cookie, origin checks, rate limits
 lib/store.js              MongoDB store (local JSON file in development)
@@ -292,7 +294,7 @@ Create `lib/registrars/<name>.js` exporting `{ id, tag, label, website, concurre
 ---
 
 <div align="center">
-<sub>Data is fetched live from public registrar, exchange and SEBI pages and may change without notice. GMP is unofficial and only indicative. <b>Qasid is not investment advice.</b></sub>
+<sub>Data is fetched live from public registrar, exchange and SEBI pages and may change without notice. The unlisted price is unofficial and only indicative. <b>Qasid is not investment advice.</b></sub>
 <br />
 <sub><a href="https://qasid.thevellora.co.in/privacy.html">Privacy policy</a> · <a href="https://qasid.thevellora.co.in/terms.html">Terms of service</a></sub>
 </div>

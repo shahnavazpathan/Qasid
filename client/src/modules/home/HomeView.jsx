@@ -127,7 +127,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
               <span className="text-[12px] font-mono uppercase tracking-widest text-ink-3">Live Terminal · {new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</span>
             </div>
             <h1 className="text-[28px] sm:text-[40px] leading-none font-extrabold tracking-tight">MARKET PULSE</h1>
-            <p className="hidden sm:block mt-2 text-ink-2 max-w-lg text-[15px]">High-velocity GMP, live category subscription data, and instant registrar allotment tracking.</p>
+            <p className="hidden sm:block mt-2 text-ink-2 max-w-lg text-[15px]">Unlisted prices, live category subscription data, and instant registrar allotment tracking.</p>
           </div>
           <LiveBadge />
         </div>
@@ -195,7 +195,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
         </div>
 
         <div>
-          <SectionHead title={t("Top GMP")} icon="fire" />
+          <SectionHead title={t("Top unlisted premium")} icon="fire" />
           <div className="card p-2">
             {topGmp.map((ipo, i) => {
               const e = estimate(ipo);
@@ -208,7 +208,7 @@ export function HomeView({ onOpenIpo, onCheckAllotment, onBrowse }) {
                 } />
               );
             })}
-            {board && !topGmp.length && <p className="p-4 text-ink-3 text-[14px]">No GMP reported.</p>}
+            {board && !topGmp.length && <p className="p-4 text-ink-3 text-[14px]">No unlisted prices reported.</p>}
           </div>
         </div>
 

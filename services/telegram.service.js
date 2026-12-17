@@ -25,7 +25,7 @@ function price(ipo) {
 function gmp(ipo) {
   if (ipo.gmp === null || ipo.gmp === undefined || !ipo.priceMax) return null;
   const pct = (ipo.gmp / ipo.priceMax) * 100;
-  return `GMP ${ipo.gmp >= 0 ? "+" : "−"}${inr(Math.abs(ipo.gmp))} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`;
+  return `Unlisted price* ${inr(ipo.priceMax + ipo.gmp)} (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`;
 }
 
 function line(ipo, ...extra) {
@@ -53,7 +53,7 @@ function morningDigest(board, today) {
   const body = section("🟢 <b>Open for bidding</b>", open) + section("🔔 <b>Allotment today</b>", allotment)
     + section("🚀 <b>Listing today</b>", listing) + section("📆 <b>Opening soon</b>", soon);
   if (!body) return null;
-  return `📅 <b>IPO update · ${dayLabel(today)}</b>\n${body}\nPlan, GMP and allotment checks: ${SITE}\n<i>GMP is unofficial and only indicative. Not investment advice.</i>`;
+  return `📅 <b>IPO update · ${dayLabel(today)}</b>\n${body}\nPlan, unlisted prices and allotment checks: ${SITE}\n<i>* Unlisted price is unofficial pre-listing data from IPO trackers and only indicative. Not investment advice.</i>`;
 }
 
 // Evening recap of IPOs that listed `today` with a known listing gain; null when there are none

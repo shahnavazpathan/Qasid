@@ -3,7 +3,7 @@ import { usePans } from "../pans/pans.controller.jsx";
 import { useAlerts } from "./alerts.controller.jsx";
 import { useT } from "../../shared/i18n/i18n.jsx";
 
-const METRIC_TEXT = { gmp: v => `GMP ≥ ₹${v}`, gmpPct: v => `GMP ≥ ${v}%`, sub: v => `≥ ${v}× subscribed` };
+const METRIC_TEXT = { gmp: v => `Premium ≥ ₹${v}`, gmpPct: v => `Premium ≥ ${v}%`, sub: v => `≥ ${v}× subscribed` };
 
 function Setting({ title, note, on, onChange }) {
   return (
@@ -111,18 +111,18 @@ export function AlertsSetup({ compact = false }) {
         />
         <Setting
           title={t("Daily IPO briefs")}
-          note={t("9:30 AM: what opens, closes, allots and lists today. 3:30 PM: subscription and GMP at market close. Weekdays only.")}
+          note={t("9:30 AM: what opens, closes, allots and lists today. 3:30 PM: subscription and unlisted prices at market close. Weekdays only.")}
           on={a.briefs} onChange={a.setBriefs}
         />
         <Setting
           title={t("Listing-day results")}
-          note={t("How each IPO listed, and how that compares with its GMP")}
+          note={t("How each IPO listed, and how that compares with its unlisted price")}
           on={a.listingAlerts} onChange={a.setListingAlerts}
         />
         <div>
           <p className="font-semibold text-[14px]">{t("Price alerts")}</p>
           {a.priceAlerts.length === 0 ? (
-            <p className="text-[12.5px] text-ink-3">{t("Open any IPO and tap Alert to get notified when its GMP or subscription goes above a level.")}</p>
+            <p className="text-[12.5px] text-ink-3">{t("Open any IPO and tap Alert to get notified when its unlisted premium or subscription goes above a level.")}</p>
           ) : (
             <ul className="mt-1.5 space-y-1.5">
               {a.priceAlerts.map(al => (

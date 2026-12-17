@@ -114,7 +114,7 @@ export function analyse(ipo, category) {
   const window = blockWindow(ipo);
   const reasons = [];
   if (!size || !e) {
-    return { ipo, size, chance, demand: d, window, score: null, verdict: "info", reasons: ["Price, lot or GMP not announced yet"] };
+    return { ipo, size, chance, demand: d, window, score: null, verdict: "info", reasons: ["Price, lot or unlisted price not available yet"] };
   }
 
   // Shares received if allotted: the minimum lot(s) in an oversubscribed issue, full size otherwise
@@ -141,12 +141,12 @@ export function analyse(ipo, category) {
   if (e.gmp <= 0) score = Math.min(score, 15);
   const verdict = e.gmp <= 0 ? "avoid" : score >= 70 ? "strong" : score >= 50 ? "apply" : score >= 30 ? "consider" : "avoid";
 
-  reasons.push(`${e.pct >= 0 ? "+" : ""}${e.pct.toFixed(1)}% GMP → est. ₹${Math.round(profitIfAllotted).toLocaleString("en-IN")} profit if allotted`);
+  reasons.push(`${e.pct >= 0 ? "+" : ""}${e.pct.toFixed(1)}% unlisted premium → est. ₹${Math.round(profitIfAllotted).toLocaleString("en-IN")} profit if allotted`);
   reasons.push(`${Math.round(chance * 100)}% allotment chance · ${d.basis === "final" ? `${d.times.toFixed(1)}x final demand` : d.basis === "live" ? `${d.live.toFixed(1)}x live, ~${d.times.toFixed(0)}x expected at close` : `~${d.times.toFixed(0)}x demand projected from GMP`}`);
   reasons.push(`₹${Math.round(evPerLakh).toLocaleString("en-IN")} expected per ₹1L blocked for ~${days} day${days > 1 ? "s" : ""}`);
-  if (trend > 0.08) reasons.push("GMP rising over recent sessions");
-  if (trend < -0.08) reasons.push("GMP falling over recent sessions");
-  if (fade >= 0.25) reasons.push(`GMP is ${Math.round(fade * 100)}% below its peak`);
+  if (trend > 0.08) reasons.push("Unlisted price rising over recent sessions");
+  if (trend < -0.08) reasons.push("Unlisted price falling over recent sessions");
+  if (fade >= 0.25) reasons.push(`Unlisted premium is ${Math.round(fade * 100)}% below its peak`);
   if (qib !== null && qib >= 20) reasons.push(`Strong institutional demand (QIB ${qib.toFixed(1)}x)`);
   if (ipo.type === "SME") reasons.push("SME issue: higher risk and 2-lot minimum");
   if (category === "retail" && d.times > 1 && ipo.type !== "SME") reasons.push("Apply 1 lot per PAN - extra lots don't improve retail odds");

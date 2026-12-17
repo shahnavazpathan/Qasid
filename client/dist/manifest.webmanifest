@@ -1,7 +1,7 @@
 {
-  "name": "Qasid · IPO GMP, Subscription & Allotment",
+  "name": "Qasid · IPO Subscription, Unlisted Price & Allotment",
   "short_name": "Qasid",
-  "description": "Live IPO GMP, subscription, planner and instant allotment alerts for every registrar.",
+  "description": "IPO unlisted price, live subscription, planner and instant allotment alerts for every registrar.",
   "id": "/",
   "start_url": "/#/home",
   "scope": "/",

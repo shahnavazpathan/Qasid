@@ -10,7 +10,7 @@ import { FilingsList } from "./FilingsList.jsx";
 
 const TYPES = [{ value: "all", label: "All" }, { value: "Mainboard", label: "Mainboard" }, { value: "SME", label: "SME", tone: "sme" }];
 const SORT_OPTIONS = [
-  ["default", "Smart order"], ["gmp", "Highest GMP %"], ["subscription", "Most subscribed"], ["size", "Biggest issue"], ["gain", "Best listing gain"]
+  ["default", "Smart order"], ["gmp", "Highest premium %"], ["subscription", "Most subscribed"], ["size", "Biggest issue"], ["gain", "Best listing gain"]
 ];
 
 export function LiveBadge() {
@@ -49,7 +49,7 @@ export function MarketView({ onOpenIpo, onCheckAllotment }) {
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
           <h1 className="text-[28px] sm:text-[32px] font-extrabold tracking-tight">IPOs</h1>
-          <p className="text-ink-3 mt-1">Price band, GMP, live subscription and allotment — all in one place.</p>
+          <p className="text-ink-3 mt-1">Price band, unlisted price*, live subscription and allotment — all in one place.</p>
         </div>
         <LiveBadge />
       </div>

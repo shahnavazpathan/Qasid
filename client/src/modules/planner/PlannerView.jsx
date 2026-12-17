@@ -229,7 +229,7 @@ export function PlannerView({ onOpenIpo, focusId }) {
 
       <p className="mt-6 flex gap-2 text-[12.5px] text-ink-3">
         <Icon name="info" className="size-4 shrink-0 mt-0.5" />
-        Scores combine GMP, projected demand, allotment odds, expected profit per rupee blocked, GMP trend and issue type. Demand before the close and GMP are estimates; this is a planning aid, not investment advice.
+        Scores combine the unlisted premium*, projected demand, allotment odds, expected profit per rupee blocked, the premium's trend and issue type. Demand before the close and the unlisted price are estimates; this is a planning aid, not investment advice.
       </p>
     </div>
   );

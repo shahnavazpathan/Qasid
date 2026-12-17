@@ -5,8 +5,8 @@ import { useT } from "../../shared/i18n/i18n.jsx";
 import { useAlerts } from "./alerts.controller.jsx";
 
 const METRICS = [
-  { value: "gmpPct", label: "GMP %", unit: "%", current: ipo => estimate(ipo)?.pct },
-  { value: "gmp", label: "GMP ₹", unit: "₹", current: ipo => estimate(ipo)?.gmp },
+  { value: "gmpPct", label: "Premium %", unit: "%", current: ipo => estimate(ipo)?.pct },
+  { value: "gmp", label: "Premium ₹", unit: "₹", current: ipo => estimate(ipo)?.gmp },
   { value: "sub", label: "Subscription", unit: "×", current: ipo => ipo.subscription?.total }
 ];
 const show = (m, v) => (v === null || v === undefined ? "—" : m.unit === "₹" ? `₹${Number(v).toFixed(0)}` : `${Number(v).toFixed(m.unit === "×" ? 2 : 1)}${m.unit}`);
