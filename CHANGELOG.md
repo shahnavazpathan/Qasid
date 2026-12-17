@@ -13,6 +13,7 @@ All notable changes to Qasid are listed here. Versions follow [Semantic Versioni
   more than one source the board shows their average and warns when they disagree. The IPO page names the source
   and the time of the last update.
 - The site footer, the SEO pages, `llms.txt` and the README link to the Indian IPO Data API on RapidAPI.
+- Android app 1.4.0 (build 3): same app, version number in step with the site.
 
 ## [1.3.2] - 2026-12-09
 
