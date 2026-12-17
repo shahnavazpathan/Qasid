@@ -159,6 +159,7 @@ function Footer() {
       <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
         <a href="/ipo" className="font-semibold text-ink-2 hover:text-ink">IPO GMP list</a>
         <a href="/check-allotment-multiple-pan" className="font-semibold text-ink-2 hover:text-ink">Allotment for multiple PANs</a>
+        <a href="https://rapidapi.com/Eternity2305/api/indian-ipo-data" target="_blank" rel="noopener" className="font-semibold text-ink-2 hover:text-ink">IPO data API</a>
         <a href="/terms.html" className="font-semibold text-ink-2 hover:text-ink">Terms of Service</a>
         <a href="/privacy.html" className="font-semibold text-ink-2 hover:text-ink">Privacy Policy</a>
         <a href="mailto:sk7611065@gmail.com" className="font-semibold text-ink-2 hover:text-ink">Grievances: sk7611065@gmail.com</a>

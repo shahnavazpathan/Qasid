@@ -156,7 +156,7 @@ The Qasid API serves only the Qasid website and installed app. It isn't open for
 
 ### Public data API
 
-A separate, read-only `/v1` API with IPO calendar, subscription, listing and SEBI filing data is offered through RapidAPI. It never includes PAN or allotment checks or GMP, and it reads only from the website's cache. Setup, plans and terms: [docs/rapidapi/LISTING.md](docs/rapidapi/LISTING.md).
+A separate, read-only `/v1` API with IPO calendar, subscription, listing and SEBI filing data is offered through RapidAPI: **[Indian IPO Data on RapidAPI](https://rapidapi.com/Eternity2305/api/indian-ipo-data)**, with a free plan. It never includes PAN or allotment checks or GMP, and it reads only from the website's cache. Developer docs with examples: [docs/rapidapi/DOCS.md](docs/rapidapi/DOCS.md). Setup, plans and terms: [docs/rapidapi/LISTING.md](docs/rapidapi/LISTING.md).
 
 ## Data sources
 

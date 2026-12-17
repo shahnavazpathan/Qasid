@@ -47,10 +47,14 @@ the server sleeps after 15 minutes without traffic and takes about a minute to w
 users will notice: move to a paid Render instance once the API earns more than it costs. The server also caps
 each subscriber at 120 requests per minute.
 
+## Listing page
+
+Live at https://rapidapi.com/Eternity2305/api/indian-ipo-data. The documentation tab holds [DOCS.md](DOCS.md); paste it again after any change.
+
 ## Short description
 
-> Indian IPO calendar, price band, lot size, live QIB / NII / retail subscription and listing gains for
-> Mainboard and SME IPOs, plus SEBI DRHP and RHP filings. Clean JSON, refreshed every 90 seconds.
+> Indian IPO API: upcoming and open IPOs on NSE and BSE (Mainboard and SME), price band, lot size, live
+> QIB/NII/retail subscription, allotment and listing dates, listing gains and SEBI DRHP/RHP filings.
 
 ## Long description
 

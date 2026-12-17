@@ -19,6 +19,10 @@ Qasid is at https://qasid.thevellora.co.in. It works in any browser and can be i
 - [Allotment checker](https://qasid.thevellora.co.in/#/allotment): the tool itself.
 - [IPO planner](https://qasid.thevellora.co.in/#/planner)
 
+## For developers
+
+- [Indian IPO Data API](https://rapidapi.com/Eternity2305/api/indian-ipo-data): IPO list, calendar, live category-wise subscription, listing gains and SEBI DRHP/RHP filings as JSON, with a free plan (no GMP, no PAN checks).
+
 ## Notes
 
 - GMP is unofficial grey-market data and only indicative.
